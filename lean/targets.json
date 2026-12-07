@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261207-223356-A1F3-DimitrovPoweredInnerRatiosConjecture9",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of integers n ≥ 2 and k ≥ 1, set a = φ(n), b = ψ(n), and c = σ(n). Let x = a^k · (b^k + c^k), y = b^k · (a^k + c^k), and z = c^k · (a^k + b^k). Then x / (y + z) + y / (x + z) + z / (x + y) ≥ (5 · (n - 1)^(2 · k) + 5 · (n^2 - 1)^k + 2 · (n + 1)^(2 · k)) / ((3 · (n - 1)^k + (n + 1)^k) · ((n - 1)^k + (n + 1)^k)).",
+          "title": "Dimitrov’s Conjecture 9 on cyclic ratios with powered inner summands",
+          "value": "The lower bound controls cyclic ratios with powered inner summands uniformly in both the argument n and the exponent k."
+        },
+        "zh": {
+          "statement": "对任意整数 n ≥ 2、k ≥ 1，令 a = φ(n)、b = ψ(n)、c = σ(n)。取 x = a^k · (b^k + c^k)、y = b^k · (a^k + c^k)、z = c^k · (a^k + b^k)。 则 x / (y + z) + y / (x + z) + z / (x + y) ≥ (5 · (n - 1)^(2 · k) + 5 · (n^2 - 1)^k + 2 · (n + 1)^(2 · k)) / ((3 · (n - 1)^k + (n + 1)^k) · ((n - 1)^k + (n + 1)^k))。",
+          "title": "Dimitrov 关于内层各项取幂时的循环比值的猜想 9",
+          "value": "这个下界对任意允许的 n 和指数 k 统一约束内层各项取幂时的循环比值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "S. I. Dimitrov"
+        ],
+        "locator": "arXiv:2606.12484v1, §2, Conjecture 9.",
+        "path": "README.md",
+        "prior_credit": "S. I. Dimitrov proposed Conjecture 9. Theorem 6 gives k = 1 after simplifying the right-hand side. TrureTuring’s DimitrovNesbittC9.result proves the full range of the original conjecture. Its proof uses the normalized Nesbitt inequality from the Apache-2.0 development directed by Michael Mazur with substantive OpenAI Codex generation.",
+        "revision": "1b2fc69e09b051544a82defc2da54e38d0294f8a",
+        "sha256": "f5ad5940d9e1420523b2ffa52af78a20768ef1d6937461707a50f3685526f1fd"
+      },
+      "state": "preparing",
+      "target_digest": "338db5d4d2d9d471533e3f0e0c832f6776410a2f5946f9053d91bbfd555647f2"
+    }
+  }
 }
