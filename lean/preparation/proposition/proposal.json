@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of integers n ≥ 2 and k ≥ 1",
+      "id": "integer-range",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n → ∀ k : ℕ, 1 ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "φ is Euler’s totient",
+      "id": "euler-totient",
+      "lean_fragment": "let a : ℝ := Nat.totient n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "ψ is Dedekind’s function ψ(n) = (n / ∏_{p|n} p) ∏_{p|n}(p+1) over distinct prime divisors p",
+      "id": "dedekind-psi",
+      "lean_fragment": "let psi : ℕ := n / n.primeFactors.prod (fun p => p) * n.primeFactors.prod (fun p => p + 1)\n  let a : ℝ := Nat.totient n\n  let b : ℝ := psi",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "σ is the sum of the positive divisors",
+      "id": "sum-of-divisors",
+      "lean_fragment": "let c : ℝ := ArithmeticFunction.sigma 1 n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let x = a^k · (b^k + c^k), y = b^k · (a^k + c^k), and z = c^k · (a^k + b^k).",
+      "id": "powered-products",
+      "lean_fragment": "let x : ℝ := a ^ k * (b ^ k + c ^ k)\n  let y : ℝ := b ^ k * (a ^ k + c ^ k)\n  let z : ℝ := c ^ k * (a ^ k + b ^ k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Then x / (y + z) + y / (x + z) + z / (x + y) ≥",
+      "id": "cyclic-ratios",
+      "lean_fragment": "x / (y + z) + y / (x + z) + z / (x + y) ≥",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "5 · (n - 1)^(2 · k) + 5 · (n^2 - 1)^k + 2 · (n + 1)^(2 · k)",
+      "id": "bound-numerator",
+      "lean_fragment": "5 * (N - 1) ^ (2 * k) + 5 * (N ^ 2 - 1) ^ k + 2 * (N + 1) ^ (2 * k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "((3 · (n - 1)^k + (n + 1)^k) · ((n - 1)^k + (n + 1)^k))",
+      "id": "bound-denominator",
+      "lean_fragment": "((3 * (N - 1) ^ k + (N + 1) ^ k) * ((N - 1) ^ k + (N + 1) ^ k))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1b2fc69e09b051544a82defc2da54e38d0294f8a",
+  "reading": {
+    "en": {
+      "contribution": "Conjecture 9 asks for the displayed explicit lower bound at every natural exponent k ≥ 1 and every n ≥ 2. The registered proposition gives the three powered numerators names and preserves all denominators and the bound.",
+      "credit": "S. I. Dimitrov posed Conjecture 9 in arXiv:2606.12484v1 and proved the k = 1 case as Theorem 6. TrureTuring contains the later full Lean proof in DimitrovNesbittC9.result. Its analytic input is the normalized Nesbitt inequality from the development directed by Michael Mazur with substantive OpenAI Codex generation.",
+      "motivation": "The paper seeks lower bounds for expressions in the totient, Dedekind psi and divisor sum. Theorem 6 treats the cyclic sum at exponent one.",
+      "statement": "For every pair of integers n ≥ 2 and k ≥ 1, set a = φ(n), b = ψ(n), and c = σ(n). Let x = a^k · (b^k + c^k), y = b^k · (a^k + c^k), and z = c^k · (a^k + b^k). Then x / (y + z) + y / (x + z) + z / (x + y) ≥ (5 · (n - 1)^(2 · k) + 5 · (n^2 - 1)^k + 2 · (n + 1)^(2 · k)) / ((3 · (n - 1)^k + (n + 1)^k) · ((n - 1)^k + (n + 1)^k)).",
+      "title": "Dimitrov’s Conjecture 9 on cyclic ratios with powered inner summands"
+    },
+    "zh": {
+      "contribution": "猜想 9 要求对所有 n ≥ 2 和 k ≥ 1 证明所列的显式下界。登记命题为三个取幂后相乘的分子命名，保留三项分母、比较方向和整个下界。",
+      "credit": "S. I. Dimitrov 在 arXiv:2606.12484v1 提出猜想 9，并在定理 6 证明 k = 1。TrureTuring 的 DimitrovNesbittC9.result 给出全域 Lean 证明，其中的归一化 Nesbitt 不等式来自 Michael Mazur 指导、OpenAI Codex 实质参与生成的形式化项目。",
+      "motivation": "原论文研究欧拉函数、戴德金函数与正因数和所构成表达式的下界。定理 6 给出指数为一时的循环比值下界。",
+      "statement": "对任意整数 n ≥ 2、k ≥ 1，令 a = φ(n)、b = ψ(n)、c = σ(n)。取 x = a^k · (b^k + c^k)、y = b^k · (a^k + c^k)、z = c^k · (a^k + b^k)。 则 x / (y + z) + y / (x + z) + z / (x + y) ≥ (5 · (n - 1)^(2 · k) + 5 · (n^2 - 1)^k + 2 · (n + 1)^(2 · k)) / ((3 · (n - 1)^k + (n + 1)^k) · ((n - 1)^k + (n + 1)^k))。",
+      "title": "Dimitrov 关于内层各项取幂时的循环比值的猜想 9"
+    }
+  },
+  "repository": "lean4human/L4H-20261207-223356-A1F3-DimitrovPoweredInnerRatiosConjecture9",
+  "review_scope": {
+    "boundary_cases": "The inequalities admit n = 2 and k = 1 and exclude n ≤ 1 and k = 0. At (2, 1), (φ, ψ, σ) = (1, 3, 3) and both sides are 19/12. At n = 4, the Dedekind formula gives 6 and the divisor sum is 7.",
+    "correspondence": {
+      "conclusion": "The target contains each of the three cyclic ratios and asserts the same non-strict lower bound. The right side retains all coefficients and exponents as well as both denominator factors.",
+      "correspondence": "Substitute the definitions of x, y and z into the frozen bilingual statement and Lean target. The two presentations then give the terms of the source display in their original order. The distinct-prime quotient and geometric-series identities justify the arithmetic-function substitutions.",
+      "definitions": "Section 1 defines the totient by the coprime count, psi via its prime-power product, and sigma via the product of geometric series. The anchored clauses identify the matching Lean expressions, including the exact natural quotient in psi and all real coercions.",
+      "hypotheses": "Both binders cover precisely the integers in the source, n ≥ 2 and k ≥ 1. The conjecture has a single consequent and the paper gives no additional conditions.",
+      "reviewer": "site-review-EvyHEVilvVNG2ga7N27vMqwvbo5CDli46-h18u6zf8o",
+      "scope": "The complete Conjecture 9 is frozen at this commit. Section 8 proves Theorem 6, the k = 1 specialization with the fraction reduced to (6n²−3n+1)/(2n(2n−1)). The full range appears as a conjecture in the cited version.",
+      "source_statement": "arXiv:2606.12484v1, §2. Conjecture 9. For every integers k\\geq 1 and n\\geq 2, we have \\displaystyle\\frac{\\varphi^{k}(n)\\big(\\psi^{k}(n)+\\sigma^{k}(n)\\big)}{\\psi^{k}(n)\\big(\\varphi^{k}(n)+\\sigma^{k}(n)\\big)+\\sigma^{k}(n)\\big(\\varphi^{k}(n)+\\psi^{k}(n)\\big)} \\displaystyle+\\frac{\\psi^{k}(n)\\big(\\varphi^{k}(n)+\\sigma^{k}(n)\\big)}{\\varphi^{k}(n)\\big(\\psi^{k}(n)+\\sigma^{k}(n)\\big)+\\sigma^{k}(n)\\big(\\varphi^{k}(n)+\\psi^{k}(n)\\big)} \\displaystyle+\\frac{\\sigma^{k}(n)\\big(\\varphi^{k}(n)+\\psi^{k}(n)\\big)}{\\varphi^{k}(n)\\big(\\psi^{k}(n)+\\sigma^{k}(n)\\big)+\\psi^{k}(n)\\big(\\varphi^{k}(n)+\\sigma^{k}(n)\\big)} \\displaystyle\\geq\\frac{5(n-1)^{2k}+5(n^{2}-1)^{k}+2(n+1)^{2k}}{\\big(3(n-1)^{k}+(n+1)^{k}\\big)\\big((n-1)^{k}+(n+1)^{k}\\big)}\\,."
+    },
+    "dependencies": "The frozen target imports Mathlib for natural factor finsets, Nat.totient, ArithmeticFunction.sigma, real coercions and real arithmetic. The cited upstream Lean proof supplies later solution evidence.",
+    "domains": "Arithmetic functions and k are natural-valued. Their values and n are cast to ℝ for the inequality. The intermediary quotient in Dedekind psi is exact natural division by a positive divisor of n.",
+    "nonvacuity": "Both hypotheses admit (2, 1). The three arithmetic functions, their kth powers and each left denominator are positive. The two right denominator factors are positive because N−1 and N+1 are positive.",
+    "preparer": "site-publication-1b2fc69e09b051544a82defc2da54e38d0294f8a",
+    "reviewer": "site-review-EvyHEVilvVNG2ga7N27vMqwvbo5CDli46-h18u6zf8o",
+    "source_sha256": "f5ad5940d9e1420523b2ffa52af78a20768ef1d6937461707a50f3685526f1fd",
+    "target_digest": "338db5d4d2d9d471533e3f0e0c832f6776410a2f5946f9053d91bbfd555647f2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "S. I. Dimitrov"
+    ],
+    "locator": "arXiv:2606.12484v1, §2, Conjecture 9.",
+    "path": "README.md",
+    "prior_credit": "S. I. Dimitrov proposed Conjecture 9. Theorem 6 gives k = 1 after simplifying the right-hand side. TrureTuring’s DimitrovNesbittC9.result proves the full range of the original conjecture. Its proof uses the normalized Nesbitt inequality from the Apache-2.0 development directed by Michael Mazur with substantive OpenAI Codex generation.",
+    "revision": "1b2fc69e09b051544a82defc2da54e38d0294f8a",
+    "sha256": "f5ad5940d9e1420523b2ffa52af78a20768ef1d6937461707a50f3685526f1fd"
+  },
+  "source_digest": "f5ad5940d9e1420523b2ffa52af78a20768ef1d6937461707a50f3685526f1fd",
+  "sources": {
+    "README.md": {
+      "sha256": "f5ad5940d9e1420523b2ffa52af78a20768ef1d6937461707a50f3685526f1fd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ n : ℕ, 2 ≤ n → ∀ k : ℕ, 1 ≤ k →\n  let psi : ℕ := n / n.primeFactors.prod (fun p => p) * n.primeFactors.prod (fun p => p + 1)\n  let a : ℝ := Nat.totient n\n  let b : ℝ := psi\n  let c : ℝ := ArithmeticFunction.sigma 1 n\n  let N : ℝ := n\n  let x : ℝ := a ^ k * (b ^ k + c ^ k)\n  let y : ℝ := b ^ k * (a ^ k + c ^ k)\n  let z : ℝ := c ^ k * (a ^ k + b ^ k)\n  x / (y + z) + y / (x + z) + z / (x + y) ≥\n    (5 * (N - 1) ^ (2 * k) + 5 * (N ^ 2 - 1) ^ k + 2 * (N + 1) ^ (2 * k)) / ((3 * (N - 1) ^ k + (N + 1) ^ k) * ((N - 1) ^ k + (N + 1) ^ k))\n)\n",
+    "state": "preparing",
+    "target_digest": "338db5d4d2d9d471533e3f0e0c832f6776410a2f5946f9053d91bbfd555647f2"
+  },
+  "target_id": "proposition"
+}

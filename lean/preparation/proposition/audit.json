@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both endpoints n = 2 and k = 1 are included. The source excludes n = 0, n = 1 and k = 0.",
+      "clause": "integer-range",
+      "conclusion": "For each admissible pair the consequent asserts the same non-strict real lower bound.",
+      "definitions": "The natural number domain represents exactly the integers admitted by each positive lower bound. The binders introduce two independent parameters.",
+      "dependencies": "The domain relies on Mathlib natural numbers and their order, with real coercion used after these binders.",
+      "hypotheses": "The two arrows use the inclusive lower bounds stated in the paper. There is no additional premise on primality or on the exponent.",
+      "nonvacuity": "The pair (2, 1) satisfies both hypotheses and yields real ratios with positive denominators.",
+      "quantifiers": "Conjecture 9 opens with “For every integers k\\geq 1 and n\\geq 2, we have”. Universal quantification allows either order.",
+      "scope_and_credit": "This is S. I. Dimitrov’s complete Conjecture 9 in arXiv:2606.12484v1, §2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 the totient is 1, so all its powers at admissible k equal 1.",
+      "clause": "euler-totient",
+      "conclusion": "The natural totient is coerced to ℝ, then its kth power supplies every occurrence of φᵏ(n).",
+      "definitions": "Section 1 defines the totient as the count of integers up to n relatively prime to n and gives ∏ pᵢ^(aᵢ−1)(pᵢ−1). Nat.totient counts the same reduced residue classes.",
+      "dependencies": "Nat.totient and the natural-to-real coercion come from Mathlib.",
+      "hypotheses": "The condition n ≥ 2 makes the coprime-count descriptions using positive representatives or residues 0 through n−1 agree.",
+      "nonvacuity": "The integer 1 is relatively prime to each positive n, so the totient is positive.",
+      "quantifiers": "For each fixed admissible n the totient value is independent of k until exponentiation.",
+      "scope_and_credit": "Dimitrov’s §1 totient definition supplies the input to the §2 inequality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 the product gives ψ(2) = 3. At n = 4 the quotient is 2 and gives ψ(4) = 6, retaining prime multiplicity.",
+      "clause": "dedekind-psi",
+      "conclusion": "The exact natural value is coerced to real b before appearing as b ^ k in the ratios.",
+      "definitions": "Section 1 gives “\\psi(n)=\\prod_{i=1}^{k}p_{i}^{a_{i}-1}(p_{i}+1)” with ψ(1)=1. The product of distinct prime divisors divides n, and its quotient is ∏ pᵢ^(aᵢ−1). Multiplying by ∏ (pᵢ+1) yields the paper’s product.",
+      "dependencies": "The source formula uses Mathlib Nat.primeFactors and Finset.prod with exact natural division.",
+      "hypotheses": "For n ≥ 2 the prime factorization of n makes the natural division exact and its divisor positive.",
+      "nonvacuity": "Each factor pᵢ+1 and the quotient by the squarefree product are positive.",
+      "quantifiers": "The Dedekind value is computed for every admissible n and then used at every admissible k.",
+      "scope_and_credit": "The comparison uses Dimitrov’s §1 Dedekind psi formula for primes and composites throughout the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 the sum is 1 + 2 = 3. At n = 4 it includes 1 + 2 + 4 = 7.",
+      "clause": "sum-of-divisors",
+      "conclusion": "ArithmeticFunction.sigma 1 n is coerced to real c before taking its kth power.",
+      "definitions": "Section 1 says “Finally, let \\sigma(n) denote the sum-of-divisors function.” Each factor (pᵢ^(aᵢ+1)−1)/(pᵢ−1) expands as 1+pᵢ+⋯+pᵢ^aᵢ. Multiplying sums all positive divisors once, matching Mathlib sigma at index 1.",
+      "dependencies": "Mathlib ArithmeticFunction.sigma specializes to the plain divisor sum at parameter 1.",
+      "hypotheses": "The bound n ≥ 2 puts n within the paper’s prime factorization domain.",
+      "nonvacuity": "The divisor 1 contributes a positive term for every admissible n.",
+      "quantifiers": "The divisor sum depends on each admissible n and is shared across all exponents k.",
+      "scope_and_credit": "The same §1 divisor sum enters every term of S. I. Dimitrov’s Conjecture 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 1 the powers reduce to the function values and these products are precisely the numerators of Theorem 6.",
+      "clause": "powered-products",
+      "conclusion": "The lets name the three entire numerators in source order and are reused unchanged wherever they occur in the denominators.",
+      "definitions": "The three source numerators are \\varphi^{k}(n)\\big(\\psi^{k}(n)+\\sigma^{k}(n)\\big), \\psi^{k}(n)\\big(\\varphi^{k}(n)+\\sigma^{k}(n)\\big), and \\sigma^{k}(n)\\big(\\varphi^{k}(n)+\\psi^{k}(n)\\big).",
+      "dependencies": "The products and additions are in ℝ with natural exponentiation.",
+      "hypotheses": "Only the source’s n ≥ 2 and k ≥ 1 are assumed. Positive arithmetic-function values imply all three products are positive.",
+      "nonvacuity": "At (2, 1) the products are (6, 12, 12) and their pairwise sums are positive.",
+      "quantifiers": "Every one of the six inner occurrences and all three outer factors use the same universally quantified k.",
+      "scope_and_credit": "Conjecture 9 powers each summand individually. The paper’s separate Conjecture 8 uses exponent one inside its three sums.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 and k = 1 the denominators are 24, 18 and 18, and the sum equals 19/12.",
+      "clause": "cyclic-ratios",
+      "conclusion": "Lean adds the three real fractions and retains the paper’s greater-than-or-equal comparison with the right side.",
+      "definitions": "The exact display transcribed in the source completeness argument gives in order the denominator sum of the other two full numerators. Those sums are y+z, x+z and x+y.",
+      "dependencies": "Lean’s real division and real order here use Mathlib instances.",
+      "hypotheses": "The three sums are strictly positive from positivity of x, y and z under the original bounds.",
+      "nonvacuity": "The positivity of every denominator ensures ordinary real ratios throughout the domain.",
+      "quantifiers": "The sum of all three ratios is asserted for every admitted n and k together.",
+      "scope_and_credit": "This is the entire cyclic expression from Conjecture 9, including all three addends.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 1 expansion gives 12n²−6n+2. At (2, 1) the numerator equals 38.",
+      "clause": "bound-numerator",
+      "conclusion": "The sum of these three terms is precisely the numerator of the displayed lower bound.",
+      "definitions": "The paper’s three bases n−1, n²−1 and n+1 are the real expressions N−1, N²−1 and N+1. The coefficients are 5, 5 and 2 and the exponents are 2k, k and 2k.",
+      "dependencies": "The explicit real cast N : ℝ in line 9 prevents natural-number subtraction in these bases.",
+      "hypotheses": "The lower bound on n makes all three real bases positive, including the base n−1 at n = 2.",
+      "nonvacuity": "For n ≥ 2 and k ≥ 1 every summand in this numerator is positive.",
+      "quantifiers": "Each term depends on the same two quantified variables n and k.",
+      "scope_and_credit": "The coefficient and exponent pattern is the one in §2, Conjecture 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 1 the product is 4n(2n−1). At (2, 1) it equals 24, so the bound equals 19/12.",
+      "clause": "bound-denominator",
+      "conclusion": "The denominator divides the complete three-term numerator in the lower bound on the cyclic sum.",
+      "definitions": "The first factor has coefficients 3 and 1 and the second has coefficients 1 and 1, all on the paper’s kth powers of n−1 and n+1. Lean multiplies the factors before division.",
+      "dependencies": "Real multiplication, natural powers in ℝ, and real division resolve through Mathlib.",
+      "hypotheses": "Since n ≥ 2, the bases N−1 and N+1 are positive, and each factor and the product are positive.",
+      "nonvacuity": "All denominator values in the inequality are strictly positive, including both factors on the right side.",
+      "quantifiers": "Both factors are evaluated for every admissible n and k without an added premise.",
+      "scope_and_credit": "After cancelling 2, the fraction for k = 1 is the fraction in §2 Theorem 6, equation (6), proved in §8.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "343c23deb8235354d48f7b47a664d506c8473691628fb0f21f97562fb2d0b50d",
+  "repository": "lean4human/L4H-20261207-223356-A1F3-DimitrovPoweredInnerRatiosConjecture9",
+  "reviewer_operation": "site-review-EvyHEVilvVNG2ga7N27vMqwvbo5CDli46-h18u6zf8o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I opened the fixed arXiv v1 HTML at §1 and §2, including the MathML formula alt text, and checked §8 for the statement proved there. The following quotes the §2 text and formula alt text with HTML whitespace normalized. Conjecture 9. For every integers k\\geq 1 and n\\geq 2, we have \\displaystyle\\frac{\\varphi^{k}(n)\\big(\\psi^{k}(n)+\\sigma^{k}(n)\\big)}{\\psi^{k}(n)\\big(\\varphi^{k}(n)+\\sigma^{k}(n)\\big)+\\sigma^{k}(n)\\big(\\varphi^{k}(n)+\\psi^{k}(n)\\big)} \\displaystyle+\\frac{\\psi^{k}(n)\\big(\\varphi^{k}(n)+\\sigma^{k}(n)\\big)}{\\varphi^{k}(n)\\big(\\psi^{k}(n)+\\sigma^{k}(n)\\big)+\\sigma^{k}(n)\\big(\\varphi^{k}(n)+\\psi^{k}(n)\\big)} \\displaystyle+\\frac{\\sigma^{k}(n)\\big(\\varphi^{k}(n)+\\psi^{k}(n)\\big)}{\\varphi^{k}(n)\\big(\\psi^{k}(n)+\\sigma^{k}(n)\\big)+\\psi^{k}(n)\\big(\\varphi^{k}(n)+\\sigma^{k}(n)\\big)} \\displaystyle\\geq\\frac{5(n-1)^{2k}+5(n^{2}-1)^{k}+2(n+1)^{2k}}{\\big(3(n-1)^{k}+(n+1)^{k}\\big)\\big((n-1)^{k}+(n+1)^{k}\\big)}\\,. This single assertion supplies both bounds, all three fractions and the entire right side. The following equations give the §1 alt text for phi, psi and sigma in order. \\varphi(n)=\\prod_{i=1}^{k}p_{i}^{a_{i}-1}(p_{i}-1)\\,,\\hskip 20.00003pt\\varphi(1)=1\\,. \\psi(n)=\\prod_{i=1}^{k}p_{i}^{a_{i}-1}(p_{i}+1)\\,,\\hskip 20.00003pt\\psi(1)=1. \\sigma(n)=\\prod_{i=1}^{k}\\frac{p_{i}^{a_{i}+1}-1}{p_{i}-1}\\,,\\hskip 20.00003pt\\sigma(1)=1\\,. Every clause below anchors the corresponding verbatim excerpt of the frozen README and the exact bytes of its Lean fragment. The manuscript’s x, y and z are abbreviations for the three source numerators. Each denominator expands to the two other numerators. The English and Chinese statements give the same scope. Theorem 6 and its proof in §8 address exponent one, and the freeze preserves the conjecture over all permitted exponents.",
+  "source_digest": "f5ad5940d9e1420523b2ffa52af78a20768ef1d6937461707a50f3685526f1fd",
+  "target_id": "proposition"
+}
