@@ -24,6 +24,30 @@
           "value": "这个下界对任意允许的 n 和指数 k 统一约束内层各项取幂时的循环比值。"
         }
       },
+      "review": {
+        "boundary_cases": "The inequalities admit n = 2 and k = 1 and exclude n ≤ 1 and k = 0. At (2, 1), (φ, ψ, σ) = (1, 3, 3) and both sides are 19/12. At n = 4, the Dedekind formula gives 6 and the divisor sum is 7.",
+        "correspondence": {
+          "conclusion": "The target contains each of the three cyclic ratios and asserts the same non-strict lower bound. The right side retains all coefficients and exponents as well as both denominator factors.",
+          "correspondence": "Substitute the definitions of x, y and z into the frozen bilingual statement and Lean target. The two presentations then give the terms of the source display in their original order. The distinct-prime quotient and geometric-series identities justify the arithmetic-function substitutions.",
+          "definitions": "Section 1 defines the totient by the coprime count, psi via its prime-power product, and sigma via the product of geometric series. The anchored clauses identify the matching Lean expressions, including the exact natural quotient in psi and all real coercions.",
+          "hypotheses": "Both binders cover precisely the integers in the source, n ≥ 2 and k ≥ 1. The conjecture has a single consequent and the paper gives no additional conditions.",
+          "reviewer": "site-review-EvyHEVilvVNG2ga7N27vMqwvbo5CDli46-h18u6zf8o",
+          "scope": "The complete Conjecture 9 is frozen at this commit. Section 8 proves Theorem 6, the k = 1 specialization with the fraction reduced to (6n²−3n+1)/(2n(2n−1)). The full range appears as a conjecture in the cited version.",
+          "source_statement": "arXiv:2606.12484v1, §2. Conjecture 9. For every integers k\\geq 1 and n\\geq 2, we have \\displaystyle\\frac{\\varphi^{k}(n)\\big(\\psi^{k}(n)+\\sigma^{k}(n)\\big)}{\\psi^{k}(n)\\big(\\varphi^{k}(n)+\\sigma^{k}(n)\\big)+\\sigma^{k}(n)\\big(\\varphi^{k}(n)+\\psi^{k}(n)\\big)} \\displaystyle+\\frac{\\psi^{k}(n)\\big(\\varphi^{k}(n)+\\sigma^{k}(n)\\big)}{\\varphi^{k}(n)\\big(\\psi^{k}(n)+\\sigma^{k}(n)\\big)+\\sigma^{k}(n)\\big(\\varphi^{k}(n)+\\psi^{k}(n)\\big)} \\displaystyle+\\frac{\\sigma^{k}(n)\\big(\\varphi^{k}(n)+\\psi^{k}(n)\\big)}{\\varphi^{k}(n)\\big(\\psi^{k}(n)+\\sigma^{k}(n)\\big)+\\psi^{k}(n)\\big(\\varphi^{k}(n)+\\sigma^{k}(n)\\big)} \\displaystyle\\geq\\frac{5(n-1)^{2k}+5(n^{2}-1)^{k}+2(n+1)^{2k}}{\\big(3(n-1)^{k}+(n+1)^{k}\\big)\\big((n-1)^{k}+(n+1)^{k}\\big)}\\,."
+        },
+        "dependencies": "The frozen target imports Mathlib for natural factor finsets, Nat.totient, ArithmeticFunction.sigma, real coercions and real arithmetic. The cited upstream Lean proof supplies later solution evidence.",
+        "domains": "Arithmetic functions and k are natural-valued. Their values and n are cast to ℝ for the inequality. The intermediary quotient in Dedekind psi is exact natural division by a positive divisor of n.",
+        "evidence": {
+          "audit_sha256": "a797e00576c2fb1adbc9a503e65ca358751f32eef64332c10ebb8e782569a3a0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "343c23deb8235354d48f7b47a664d506c8473691628fb0f21f97562fb2d0b50d"
+        },
+        "nonvacuity": "Both hypotheses admit (2, 1). The three arithmetic functions, their kth powers and each left denominator are positive. The two right denominator factors are positive because N−1 and N+1 are positive.",
+        "preparer": "site-publication-1b2fc69e09b051544a82defc2da54e38d0294f8a",
+        "reviewer": "site-review-EvyHEVilvVNG2ga7N27vMqwvbo5CDli46-h18u6zf8o",
+        "source_sha256": "f5ad5940d9e1420523b2ffa52af78a20768ef1d6937461707a50f3685526f1fd",
+        "target_digest": "338db5d4d2d9d471533e3f0e0c832f6776410a2f5946f9053d91bbfd555647f2"
+      },
       "source": {
         "authors": [
           "S. I. Dimitrov"
@@ -34,7 +58,7 @@
         "revision": "1b2fc69e09b051544a82defc2da54e38d0294f8a",
         "sha256": "f5ad5940d9e1420523b2ffa52af78a20768ef1d6937461707a50f3685526f1fd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "338db5d4d2d9d471533e3f0e0c832f6776410a2f5946f9053d91bbfd555647f2"
     }
   }
